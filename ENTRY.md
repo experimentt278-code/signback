@@ -18,7 +18,7 @@ In the run recorded on 17 December 2026, the draft was wrong: "Hi, I'd like to r
 Everything is new and was built during the submission period, on 17 December 2026: the consent gate, the API command, the deletion check, the signer review screen, the signed-back draft and the judge page. Nothing extends an earlier project. The recording in the video is dated that day.
 
 ## How to try it
-The judge page runs that same recorded draft through the review step, including the signed-back clip, with no key and no credit: https://files.instinct.com/fsdc19ppme9z-signback-the-signer-checks-the-caption . It is a static hosted page with no account, so it stays available through the judging period of 1 to 5 January 2027 at no cost to the judges or to us.
+The judge page runs that same recorded draft through the review step, including the signed-back clip, with no key and no credit: https://files.instinct.com/fsdc19ppme9z-signback-the-signer-checks-the-caption . It is a static hosted page with no account, so it stays available through the judging period of 1 to 5 January 2027 at no cost to the judges or to us. It is a recorded result, not a live call: to run the command themselves, a judge can clone the public repository and use their own Sign-Speak key.
 
 The video is 2 minutes 26 seconds, unlisted on YouTube: https://youtu.be/XsMZcHKIFCQ . It shows the live API run, the draft, the correction and the deletion check.
 
@@ -34,7 +34,13 @@ A failed request stops and reports rather than silently retrying a job that coul
 Before any upload, the screen states that the clip goes to Sign-Speak, can remain in their backups for up to 14 days after deletion, and that Sign-Speak's customer terms license uploaded content for model training. The signer can decline; the command then exits without uploading anything, and the desk is told to ask again rather than guess. No person appears in the demo clip.
 
 ## Verification
-The video shows the command running against the live API, the draft with its measured time, and the deletion check returning an empty file list. The sponsor can match the account's API usage to those calls and their timestamps. The source can be shared with the judges on request; it is not public.
+The video shows the command running against the live API, the draft with its measured time, and the deletion check returning an empty file list. The sponsor can match the account's API usage to those calls and their timestamps. The source is public: https://github.com/experimentt278-code/signback . Its first commit is dated 17 December 2026, which is the timestamped record of when the work was made. No key, no .env and no clip is committed. The sponsor can also read the API usage for the account against the calls in the video, including their timestamps.
+
+## Accessibility of the review step
+The review screen is a single page: the signed-back clip plays first with controls, then a labelled caption field, then two buttons, Confirm this caption and Discard. Sections are labelled by their headings, controls are keyboard reachable with a visible focus ring, touch targets are 44px, the text is plain and short, and the layout works at 320px. A screenshot of it is the link preview on the entry page.
+
+## What we have not tested
+No Deaf signer has tested this yet, and the entry does not pretend otherwise. The accessibility pass so far is a code-level one: labelled sections, keyboard reachable controls with a visible focus ring, 44px touch targets, plain short text, and a layout that works at 320px. A usability test with two or three consented signers is the next step, and it is the honest answer to the biggest open question, which is whether a signer can catch a bad draft in the signed-back view.
 
 ## Limits
 One avatar clip is not evidence of accuracy on real signers, and this entry does not claim otherwise. The signed-back review depends on the same model that produced the draft, so it can reproduce the same mistake; it helps the signer see the draft in ASL, it does not independently verify it. Not for medical, legal or emergency conversations, where a qualified interpreter is the answer.

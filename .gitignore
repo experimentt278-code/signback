@@ -1,5 +1,6 @@
 .env
 *.mp4
+!review-clip.mp4
 draft-result.json
 avatar-result.json
 __pycache__/
