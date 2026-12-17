@@ -1,0 +1,6 @@
+.env
+*.mp4
+draft-result.json
+avatar-result.json
+__pycache__/
+.vault
