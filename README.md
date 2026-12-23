@@ -6,6 +6,8 @@ SignBack turns a short ASL clip into English with the Sign-Speak IRIS 5 API, the
 
 Built for the IRIS 5 Hackathon, December 2026. Not for medical, legal or emergency conversations.
 
+Try it without a key: https://experimentt278-code.github.io/signback-review/ runs the recorded run of 17 December 2026 through the review step, including the signed-back clip, and calls no API.
+
 ## What is here
 
 - `signback.py` - the command. Consent gate, upload, `iris.5.glance` translation, polling, deletion of the uploaded file, and a draft written to `draft-result.json`.
@@ -17,15 +19,17 @@ Built for the IRIS 5 Hackathon, December 2026. Not for medical, legal or emergen
 
 ## Run it
 
+Python 3.10 or later, standard library only, nothing to install.
+
 ```bash
 export SIGN_SPEAK_API_KEY=...        # never commit this
 python3 signback.py clip.mp4 --signer-consented   # or --no-person-in-clip for an avatar clip
 python3 review_clip.py draft-result.json
 python3 verify.py
-open review.html
+# then open review.html in a browser, or use the hosted page above
 ```
 
-The command refuses to upload without `--signer-consented` or `--no-person-in-clip`.
+The command refuses to upload without `--signer-consented` or `--no-person-in-clip`, and a failed request stops with one line and exits non-zero rather than retrying a job that could spend credit.
 
 ## What it does not do
 

@@ -59,4 +59,8 @@ def main():
     if not key: p.error('SIGN_SPEAK_API_KEY is not configured.')
     result=translate(key,a.video,a.no_person_in_clip); a.output.write_text(json.dumps(result,ensure_ascii=False,indent=2),encoding='utf-8')
     print(f'Draft saved to {a.output.name}. The signer still needs to confirm it.')
-if __name__=='__main__': main()
+if __name__=='__main__':
+    import sys
+    try: main()
+    except (RuntimeError,TimeoutError,FileNotFoundError) as ex:
+        print('Stopped: '+str(ex)); print('Nothing was approved and no caption was handed over.'); sys.exit(2)
